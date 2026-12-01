@@ -25,9 +25,11 @@ You might notice that core files like `zap.go` and `config.go` are in the root d
 
 ## Coding Standards
 
--   **Go Version**: We target Go 1.27+. The `go` directive in `go.mod` is the
-    language floor; `toolchain go1.27.4` pins the build toolchain (raise it when
-    a new patch release lands — patch releases carry stdlib security fixes).
+-   **Go Version**: We target Go 1.26+. The `go` directive in `go.mod` is the
+    language floor, and every module that imports ion inherits it: raise it
+    only on purpose, in a minor release. `toolchain go1.27.4` pins the build
+    toolchain for ion itself (raise it when a new patch release lands — patch
+    releases carry stdlib security fixes).
 -   **Formatting**: code must be formatted with `gofmt` (or `goimports`).
 -   **Linting**: We use strict linting rules. Ensure your code passes `golangci-lint`:
     ```bash

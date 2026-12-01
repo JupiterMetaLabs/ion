@@ -109,10 +109,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Must match the `go` line in go.mod (the minimum ion supports). An
-        # older entry would not test anything: Go would silently download the
-        # go.mod toolchain instead. Add the next release here when it ships.
-        go-version: [ "1.27" ]
+        # The `go` line in go.mod (the oldest Go ion supports, which every
+        # consumer inherits) and the current release. setup-go sets
+        # GOTOOLCHAIN=local, so each entry really runs on that version instead
+        # of switching to go.mod's toolchain line. Raise the first entry only
+        # together with the `go` line; add the next release when it ships.
+        go-version: [ "1.26", "1.27" ]
 
     steps:
       - name: Checkout code
