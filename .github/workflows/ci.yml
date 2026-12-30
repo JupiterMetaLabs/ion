@@ -64,7 +64,7 @@ jobs:
           # it readable by every later step. Nothing here needs it.
           persist-credentials: false
 
-      # setup-go v6+ installs the `toolchain` line from go.mod (go1.27.4),
+      # setup-go v6+ installs the `toolchain` line from go.mod (go1.27.5),
       # not just the `go` language floor. Do not drop the toolchain line: it
       # carries the stdlib security fixes.
       - name: Set up Go
